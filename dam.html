@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dam El Sham Elyo - Jeu</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;font-family:'Segoe UI',Arial;background:radial-gradient(circle at top,#2A1E00,#0A0A0A 70%);color:white;text-align:center;padding:10px;min-height:100vh}
+h1{font-size:22px;color:#FFD700}
+.mode{margin:10px auto;display:flex;gap:8px;justify-content:center;max-width:360px}
+.mode button{flex:1;padding:12px;border-radius:30px;border:2px solid #FFD700;background:#222;color:#fff;font-weight:900;cursor:pointer}
+.mode button.active{background:#FFD700;color:#000}
+#score{background:#222;border:1px solid #FFD70066;border-radius:16px;padding:12px;margin:10px auto;max-width:360px}
+#board{width:350px;height:350px;margin:12px auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:6px solid #5C3A00;border-radius:16px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.8)}
+.case{display:flex;align-items:center;justify-content:center}
+.blanc{background:linear-gradient(135deg,#FFF8DC,#EEEED2)} .noir{background:linear-gradient(135deg,#A0522D,#6B2D00)}
+.pion{width:38px;height:38px;border-radius:50%;border:3px solid rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 5px 8px rgba(0,0,0,.6), inset 0 -6px 8px rgba(0,0,0,.4)}
+.rouge{background:radial-gradient(circle at 30% 30%,#FF8A8A,#E63946 60%,#8B0000)}
+.jaune{background:radial-gradient(circle at 30% 30%,#FFF89D,#FFD700 60%,#B8860B)}
+.selected{outline:4px solid #00FF00;transform:scale(1.15)} .possible{outline:3px solid #00FF88;cursor:pointer}
+button.btn{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000;border:none;padding:13px 22px;border-radius:30px;font-weight:900;font-size:15px;margin:5px}
+#msg{font-size:17px;color:#00FF88;margin:10px;min-height:25px;font-weight:bold}
+.regles{background:#1E1E1E;border:1px solid #333;padding:14px;border-radius:16px;text-align:left;font-size:13px;margin:12px auto;max-width:360px}
+</style>
+</head>
+<body>
+<h1>♟️ Dam El Sham Elyo ♟️</h1>
+<div class="mode">
+<button id="btnOrdi" class="active" onclick="setMode('ordi')">🤖 CONTRE ORDINATEUR</button>
+<button id="btn2" onclick="setMode('2joueurs')">👥 2 JOUEURS</button>
+</div>
+<div id="score">🔴 Toi: <span id="sRouge">12</span> | 🟡 Ordi: <span id="sJaune">12</span><br><span id="tour">Tour : TOI 🔴</span></div>
+<div id="msg">Toi tu commences ! Touche ton pion rouge.</div>
+<div id="board"></div>
+<button class="btn" onclick="nouvellePartie()">🔄 Nouvelle Partie</button>
+<button class="btn" onclick="location.href='index.html'">🏠 Accueil</button>
+<button class="btn" onclick="document.getElementById('musique').play()">🎵 Musique</button>
+<audio id="musique" loop><source src="chanson.mp3" type="audio/mpeg"></audio>
+<div class="regles"><b>Comment jouer :</b><br>1. Rouge commence.<br>2. Touche ton pion, puis la case verte.<br>3. Tu manges en sautant par-dessus.<br>4. Arrivé au bout = DAME 👑<br>5. Celui qui mange tout gagne !<br><br><b>Mode Ordi :</b> Tu es Rouge, l'ordinateur est Jaune. Il joue tout seul !</div>
+<script>
+let boardEl=document.getElementById('board'); let tour='rouge'; let selected=null; let pions={}; let scoreRouge=12, scoreJaune=12; let mode='ordi'; let enCours=false;
+function setMode(m){mode=m; document.getElementById('btnOrdi').className=m==='ordi'?'active':''; document.getElementById('btn2').className=m==='2joueurs'?'active':''; nouvellePartie();}
+function nouvellePartie(){pions={}; tour='rouge'; selected=null; scoreRouge=12; scoreJaune=12; enCours=false;
+for(let r=0;r<3;r++){for(let c=0;c<8;c++){if((r+c)%2==1) pions[r+'-'+c]={couleur:'jaune',dame:false}}}
+for(let r=5;r<8;r++){for(let c=0;c<8;c++){if((r+c)%2==1) pions[r+'-'+c]={couleur:'rouge',dame:false}}}
+document.getElementById('msg').textContent=mode==='ordi'?"Toi tu commences ! Touche ton pion rouge.":"Rouge commence !"; afficher();}
+function afficher(){boardEl.innerHTML=''; document.getElementById('sRouge').textContent=scoreRouge; document.getElementById('sJaune').textContent=scoreJaune;
+let txt=mode==='ordi'?(tour==='rouge'?'Tour : TOI 🔴':'Tour : ORDINATEUR 🤖 en train de réfléchir...'):(tour==='rouge'?'Tour : ROUGE 🔴':'Tour : JAUNE 🟡');
+document.getElementById('tour').textContent=txt;
+for(let r=0;r<8;r++){for(let c=0;c<8;c++){let div=document.createElement('div'); div.className='case '+(((r+c)%2==0)?'blanc':'noir'); let key=r+'-'+c;
+if(pions[key]){let p=document.createElement('div'); p.className='pion '+(pions[key].couleur==='rouge'?'rouge':'jaune')+(selected===key?' selected':''); p.textContent=pions[key].dame?'👑':''; p.onclick=(e)=>{e.stopPropagation(); choisirPion(key)}; div.appendChild(p);}
+else{if(selected && peutBouger(selected,r,c)){div.classList.add('possible');} div.onclick=()=>deplacer(r,c);} boardEl.appendChild(div);}}}
+function choisirPion(key){if(enCours) return; if(mode==='ordi' && tour!=='rouge'){document.getElementById('msg').textContent="Attends, c'est l'ordinateur !"; return;} if(pions[key].couleur!==tour){document.getElementById('msg').textContent="Ce n'est pas ton tour !"; return;} selected=key; document.getElementById('msg').textContent="Bien ! Touche une case verte."; afficher();}
+function peutBouger(fromKey,toR,toC){let [fr,fc]=fromKey.split('-').map(Number); let pion=pions[fromKey]; if(pions[toR+'-'+toC]) return false; if((toR+toC)%2==0) return false; let dr=toR-fr, dc=toC-fc;
+if(Math.abs(dr)==1 && Math.abs(dc)==1){if(!pion.dame){if(pion.couleur==='rouge' && dr!==-1) return false; if(pion.couleur==='jaune' && dr!==1) return false;} return true;}
+if(Math.abs(dr)==2 && Math.abs(dc)==2){let mr=fr+dr/2, mc=fc+dc/2; let milieu=pions[mr+'-'+mc]; if(milieu && milieu.couleur!==pion.couleur){if(!pion.dame){if(pion.couleur==='rouge' && dr!==-2) return false; if(pion.couleur==='jaune' && dr!==2) return false;} return true;}} return false;}
+function deplacer(toR,toC){if(!selected) return; if(enCours) return; let [fr,fc]=selected.split('-').map(Number); if(!peutBouger(selected,toR,toC)) return; let pion=pions[selected]; let dr=toR-fr;
+if(Math.abs(dr)==2){let mr=fr+dr/2, mc=fc+(toC-fc)/2; delete pions[mr+'-'+mc]; if(pion.couleur==='rouge') scoreJaune--; else scoreRouge--; document.getElementById('msg').textContent="BOOM ! Tu as mangé un pion ! 🎉";}
+delete pions[selected]; if(pion.couleur==='rouge' && toR===0) pion.dame=true; if(pion.couleur==='jaune' && toR===7) pion.dame=true; pions[toR+'-'+toC]=pion; selected=null;
+if(scoreRouge===0){document.getElementById('msg').textContent=mode==='ordi'?"😭 L'ORDINATEUR A GAGNÉ ! Rejoue !":"🏆 JAUNE A GAGNÉ !"; alert(document.getElementById('msg').textContent); tour='rouge'; afficher(); return;}
+if(scoreJaune===0){document.getElementById('msg').textContent=mode==='ordi'?"🏆 TU AS GAGNÉ CONTRE L'ORDINATEUR ! BRAVO CHAMPION !":"🏆 ROUGE A GAGNÉ !"; alert(document.getElementById('msg').textContent); tour='rouge'; afficher(); return;}
+tour=tour==='rouge'?'jaune':'rouge'; afficher();
+if(mode==='ordi' && tour==='jaune'){enCours=true; setTimeout(jouerOrdi,800);}}
+function jouerOrdi(){
+let tousCoups=[];
+for(let key in pions){if(pions[key].couleur!=='jaune') continue;
+for(let r=0;r<8;r++){for(let c=0;c<8;c++){if(peutBouger(key,r,c)){let capture=Math.abs(r-parseInt(key.split('-')[0]))==2; tousCoups.push({from:key,toR:r,toC:c,capture});}}}}
+if(tousCoups.length===0){document.getElementById('msg').textContent="🏆 TU AS GAGNÉ ! L'ordi ne peut plus bouger !"; enCours=false; return;}
+// L'ordi préfère manger !
+let captures=tousCoups.filter(x=>x.capture); let choix=captures.length>0?captures[Math.floor(Math.random()*captures.length)]:tousCoups[Math.floor(Math.random()*tousCoups.length)];
+let [fr,fc]=choix.from.split('-').map(Number); let pion=pions[choix.from]; let dr=choix.toR-fr;
+if(Math.abs(dr)==2){let mr=fr+dr/2, mc=fc+(choix.toC-fc)/2; delete pions[mr+'-'+mc]; scoreRouge--; document.getElementById('msg').textContent="😲 L'ordi t'a mangé un pion !";}
+delete pions[choix.from]; if(pion.couleur==='jaune' && choix.toR===7) pion.dame=true; pions[choix.toR+'-'+choix.toC]=pion;
+if(scoreRouge===0){document.getElementById('msg').textContent="😭 L'ORDINATEUR A GAGNÉ !"; alert("L'ORDINATEUR A GAGNÉ !"); enCours=false; tour='rouge'; afficher(); return;}
+tour='rouge'; enCours=false; afficher(); document.getElementById('msg').textContent="À toi ! Touche ton pion rouge.";}
+nouvellePartie();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+</script>
+</body>
+</html>

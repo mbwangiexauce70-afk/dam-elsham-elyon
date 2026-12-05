@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAM EL SHAM ELYO - Gratuit</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial;background:linear-gradient(180deg,#0A0A0A,#1A1200);color:#fff;min-height:100vh}
+.top{padding:20px 16px 10px;text-align:center}
+.logo{width:90px;height:90px;margin:0 auto;background:radial-gradient(circle at 30% 30%,#FFE55C,#FFD700 50%,#B8860B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;border:4px solid #fff;box-shadow:0 10px 30px rgba(255,215,0,.5)}
+h1{font-size:28px;margin-top:12px;background:linear-gradient(90deg,#FFD700,#FFF59D,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sous{color:#BBB;font-size:13px;margin-top:4px;letter-spacing:2px;text-transform:uppercase}
+.badge{display:inline-block;background:#00C853;color:#fff;font-size:11px;font-weight:900;padding:6px 12px;border-radius:20px;margin-top:10px}
+.hero{margin:18px 16px;background:linear-gradient(135deg,#2A1E00,#1A1200);border:1px solid #FFD70055;border-radius:20px;padding:18px;text-align:center}
+.hero h2{font-size:19px;color:#FFD700} .hero p{font-size:13px;color:#DDD;line-height:1.6;margin-top:8px}
+.btn-play{display:block;margin:0 16px;background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000;text-align:center;text-decoration:none;padding:16px;border-radius:16px;font-weight:900;font-size:18px}
+.gratuit{margin:16px;text-align:center;background:#00C853;color:#fff;border-radius:20px;padding:16px}
+.gratuit b{font-size:22px}
+.features{margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:#222;border-radius:14px;padding:12px;text-align:center;border:1px solid #333}
+.feat span{font-size:24px} .feat b{font-size:12px;display:block;margin-top:5px} .feat p{font-size:11px;color:#AAA;margin-top:3px}
+.section{margin:18px 16px;background:#1E1E1E;border-radius:20px;padding:16px;border:1px solid #333}
+.section h3{color:#FFD700;font-size:16px;margin-bottom:10px;text-align:center}
+.section p{font-size:13.5px;line-height:1.7;color:#DDD}
+.creator{display:flex;gap:12px;align-items:center}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#E63946);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:2px solid #fff}
+audio{width:100%;margin-top:10px}
+.footer{text-align:center;padding:15px;font-size:11px;color:#777}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">♟️</div><h1>DAM EL SHAM ELYO</h1><p class="sous">Le Jeu de Dames de Kinshasa • Gratuit</p><div class="badge">★ GRATUIT • SANS PUB • SANS INTERNET ★</div></div>
+<div class="hero"><h2>Le Vrai Dam de Kinshasa, enfin sur ton téléphone 🇨🇩</h2><p>Joue comme au quartier, avec les vrais pions, la vraie ambiance, la vraie chanson. Seul contre l'ordinateur ou à 2 avec un ami. Sans internet.</p></div>
+<a href="dam.html" class="btn-play">▶ TÉLÉCHARGER GRATUIT & JOUER</a>
+<div class="gratuit"><b>🎉 100% GRATUIT</b><br><small>Pour toute la famille • Sans pub • Pour toujours</small></div>
+<div class="features">
+<div class="feat"><span>🤖</span><b>CONTRE ORDINATEUR</b><p>Joue seul</p></div>
+<div class="feat"><span>👥</span><b>À 2 JOUEURS</b><p>Avec un ami</p></div>
+<div class="feat"><span>🎵</span><b>CHANSON INCLUSE</b><p>Ambiance Kin</p></div>
+<div class="feat"><span>📴</span><b>SANS INTERNET</b><p>Joue partout</p></div>
+</div>
+<div class="section"><h3>🎵 CHANSON OFFICIELLE</h3><audio controls loop><source src="chanson.mp3" type="audio/mpeg"></audio></div>
+<div class="section"><h3>❤️ DÉDICACE</h3><p>Ce jeu est un <b style="color:#FFD700">cadeau</b> pour mes fils :<br><b>👶 EL SHAMMAH</b> • <b>👶 EL ELYON</b> • <b>👶 JASON</b><br><br>Enfants de ma grande sœur <b>Stephie Etefa Lufuma</b> et du <b>Pasteur Hervé Lufuma</b>.<br><br>Sans oublier notre cadette <b>Christiana Lalombongo</b>.</p></div>
+<div class="section"><h3>👨🏾‍💻 CRÉATEUR</h3><div class="creator"><div class="avatar">👨🏾</div><div><b>Ingénieur MBWANGI CP KIVANGA</b><br><span style="font-size:12px;color:#AAA">Né le 13 Décembre 2004 à Kinshasa, RDC<br>Ingénieur en Informatique • Made in Congo 🇨🇩</span></div></div><p style="margin-top:10px">Créé avec amour pour faire revivre le jeu de notre enfance, pour toute la famille congolaise.</p></div>
+<div class="footer">© 2026 Dam El Sham Elyo • Par Mbwangi CP Kivanga • Tous droits réservés<br>Version Gratuite 1.0 • Kinshasa - RDC</div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body>
+</html>
